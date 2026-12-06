@@ -194,7 +194,13 @@ public class DlnaTests : IDisposable
         public Task PauseAsync(CancellationToken ct = default) { Calls.Add("pause"); return Task.CompletedTask; }
         public Task StopAsync(CancellationToken ct = default) { Calls.Add("stop"); return Task.CompletedTask; }
         public Task SeekAsync(TimeSpan position, CancellationToken ct = default) { Calls.Add($"seek {position}"); return Task.CompletedTask; }
-        public Task<PlaybackInfo> GetInfoAsync(CancellationToken ct = default) => Task.FromResult(Info);
+        /// <summary>Si présent, GetInfoAsync attend cette tâche (TV lente à répondre).</summary>
+        public Task? InfoGate { get; set; }
+        public async Task<PlaybackInfo> GetInfoAsync(CancellationToken ct = default)
+        {
+            if (InfoGate is { } gate) await gate;
+            return Info;
+        }
         public ValueTask DisposeAsync() { Calls.Add("dispose"); return ValueTask.CompletedTask; }
     }
 
@@ -314,6 +320,26 @@ public class DlnaTests : IDisposable
         Assert.Equal(500, file.ByteAt(TimeSpan.FromSeconds(50), TimeSpan.FromSeconds(100)));
         Assert.Equal(TimeSpan.FromSeconds(25), file.TimeAt(250, TimeSpan.FromSeconds(100)));
         Assert.Null(file.TimeAt(250, null));
+    }
+
+    [Fact]
+    public async Task Fermeture_du_partage_pendant_une_demande_a_la_TV()
+    {
+        // Erreur réelle du 30/11 (erreurs.log) : NullReferenceException dans TickAsync quand l'écran de
+        // partage est fermé pendant que la TV répond à une demande de position.
+        var (vm, player, advance) = NewVm();
+        vm.Add([File("film.mp4")]);
+        await vm.ShowSelectedAsync();
+        var gate = new TaskCompletionSource();
+        player.InfoGate = gate.Task;
+        player.Info = new PlaybackInfo("PLAYING", TimeSpan.FromSeconds(3), TimeSpan.FromMinutes(1));
+        advance(new DateTime(2026, 11, 18, 12, 0, 5, DateTimeKind.Utc));
+        var tick = vm.TickAsync();                                                                 // attend la TV…
+        player.InfoGate = null;
+        await vm.DisposeAsync();                                                                   // …fenêtre fermée
+        gate.SetResult();
+        await tick;                                                                                // plus d'exception
+        Assert.Equal("dispose", player.Calls[^1]);
     }
 
     [Fact]

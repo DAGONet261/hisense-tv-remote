@@ -481,7 +481,8 @@ public sealed partial class ShareViewModel(
     /// <summary>Appelé régulièrement (toutes les ~0,5 s) par <see cref="MonitorAsync"/>.</summary>
     public async Task TickAsync()
     {
-        if (_player is null || Current is null || Volatile.Read(ref _busy) == 1) return;
+        // Copie locale : la fenêtre peut être fermée (DisposeAsync → _player = null) pendant qu'on attend la TV.
+        if (_player is not { } player || Current is null || Volatile.Read(ref _busy) == 1) return;
         var now = _now();
 
         // La TV n'est pas venue chercher le fichier : le pare-feu bloque presque toujours.
@@ -500,9 +501,10 @@ public sealed partial class ShareViewModel(
         {
             _lastPoll = now;
             PlaybackInfo info;
-            try { info = await _player.GetInfoAsync(); }
+            try { info = await player.GetInfoAsync(); }
             catch (DlnaException) { return; }       // TV momentanément muette : on réessaiera
-            if (Current is null) return;
+            catch (ObjectDisposedException) { return; }   // fenêtre fermée pendant la demande
+            if (Current is null || _player is null) return;
             if (info.IsPlaying)
             {
                 _sawPlaying = true;
@@ -517,7 +519,7 @@ public sealed partial class ShareViewModel(
                 PositionSeconds = info.Position?.TotalSeconds ?? 0;
             }
             var length = DurationSeconds > 0 ? TimeSpan.FromSeconds(DurationSeconds) : info.Duration;
-            if (IsMedia && _player.BufferedUntil(TimeSpan.FromSeconds(PositionSeconds), length) is { } loaded)
+            if (IsMedia && player.BufferedUntil(TimeSpan.FromSeconds(PositionSeconds), length) is { } loaded)
                 BufferedSeconds = Math.Max(PositionSeconds, Math.Min(loaded.TotalSeconds, DurationSeconds > 0 ? DurationSeconds : loaded.TotalSeconds));
 
             // Fin d'une vidéo/musique (et pas un Stop demandé) : fichier suivant, s'il y en a un.
