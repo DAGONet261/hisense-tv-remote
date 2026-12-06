@@ -11,4 +11,4 @@ les modifie qu'au moment de fusionner.
 
 | Sujet | Branche | Zone réservée (fichiers / dossiers) | Depuis | Par |
 |---|---|---|---|---|
-| _(aucune session en cours)_ | | | | |
+| Correctif : fermeture du partage pendant le suivi | `fix-partage-fermeture` | `src/HisenseTvRemote.Core/ViewModels/ShareViewModel.cs`, `src/HisenseTvRemote.Tests/DlnaTests.cs` | 2026-12-06 | Claude (session principale) |
