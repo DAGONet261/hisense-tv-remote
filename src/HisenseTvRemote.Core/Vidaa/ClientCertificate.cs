@@ -35,7 +35,7 @@ public static class ClientCertificate
     public static X509Certificate2 Load((string Cert, string Key) paths)
     {
         using var pem = X509Certificate2.CreateFromPemFile(paths.Cert, paths.Key);
-        return new X509Certificate2(pem.Export(X509ContentType.Pkcs12));
+        return X509CertificateLoader.LoadPkcs12(pem.Export(X509ContentType.Pkcs12), null);
     }
 
     /// <summary>
@@ -50,7 +50,7 @@ public static class ClientCertificate
     /// <summary>Importe un .p12 déjà en mémoire (certificat intégré à l'application).</summary>
     public static string ImportPkcs12(byte[] p12, string password, string? targetDirectory = null)
     {
-        using var cert = new X509Certificate2(p12, password, X509KeyStorageFlags.Exportable | X509KeyStorageFlags.EphemeralKeySet);
+        using var cert = X509CertificateLoader.LoadPkcs12(p12, password, X509KeyStorageFlags.Exportable | X509KeyStorageFlags.EphemeralKeySet);
         using var rsa = cert.GetRSAPrivateKey() ?? throw new CryptographicException("Le .p12 ne contient pas de clé privée RSA.");
         // L'export en clair d'une clé CNG est souvent refusé : export chiffré puis réimport, puis PEM.
         var tmp = Guid.NewGuid().ToString("N");
@@ -72,7 +72,7 @@ public static class ClientCertificate
     /// </summary>
     public static BundledResult InstallBundled(byte[] p12, string password, string? targetDirectory = null)
     {
-        using var bundled = new X509Certificate2(p12, password, X509KeyStorageFlags.EphemeralKeySet);
+        using var bundled = X509CertificateLoader.LoadPkcs12(p12, password, X509KeyStorageFlags.EphemeralKeySet);
         // Comparaison avec le dossier où il serait installé (pas de repli sur le dossier par défaut).
         var dir = string.IsNullOrWhiteSpace(targetDirectory) ? DefaultDirectory : targetDirectory;
         var cert = Path.Combine(dir, CertFile);

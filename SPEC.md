@@ -120,7 +120,7 @@ envoyée à `tv.exe`, son code de sortie, sa sortie standard et d'erreur.
 
 ```
 HisenseTvRemote/
-├── HisenseTvRemote.csproj       (WPF, net8.0-windows)
+├── HisenseTvRemote.csproj       (WPF, net10.0-windows)
 ├── App.xaml / App.xaml.cs
 ├── MainWindow.xaml / .xaml.cs    (TabControl : Télécommande / Apps-Sources / TV / Journal)
 ├── TvController.cs               (wrapper Process async autour de tv.exe)

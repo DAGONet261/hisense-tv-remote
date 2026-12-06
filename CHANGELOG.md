@@ -5,6 +5,8 @@ Une section par version, la plus récente en haut. Le titre de section doit êtr
 ## 1.0.0.4
 
 - Correction : fermer la fenêtre « Partager » pendant une lecture pouvait provoquer une erreur (signalée dans le journal des erreurs).
+- L'application passe à **.NET 10** (le support de .NET 8 a pris fin en novembre 2026) : correctifs de sécurité de Microsoft assurés jusqu'en 2028. Rien à installer en plus : .NET est inclus dans l'installeur.
+- Bibliothèques mises à jour, dont celle qui dialogue avec la TV (MQTTnet 5).
 
 ## 1.0.0.3
 

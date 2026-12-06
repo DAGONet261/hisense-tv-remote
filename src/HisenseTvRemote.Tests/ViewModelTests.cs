@@ -146,7 +146,7 @@ public class ViewModelTests : IDisposable
         await Task.Delay(100);
         Assert.Equal(["--tv", "salon", "text", "replace", "été 2026 !"], _engine.Received[^1]);
         await vm.FlushTypedTextAsync();                                         // Entrée : déjà envoyé → rien
-        Assert.Single(_engine.Received.Where(a => a.Contains("été 2026 !")));
+        Assert.Single(_engine.Received, a => a.Contains("été 2026 !"));
     }
 
     [Fact]

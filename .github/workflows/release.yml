@@ -59,11 +59,11 @@ jobs:
           ref: ${{ env.TAG }}
           fetch-depth: 0          # historique et tags complets : notes depuis la Release précédente
 
-      - name: Installer .NET (SDK 11 + runtime 8 pour les tests)
+      - name: Installer .NET (SDK 11 + runtime 10 pour les tests)
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
-            8.0.x
+            10.0.x
             11.0.x
 
       - name: Vérifier la version

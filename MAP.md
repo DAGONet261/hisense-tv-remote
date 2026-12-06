@@ -30,7 +30,7 @@ chercher ailleurs.
 
 ## `src/` — code de l'application (solution `HisenseTvRemote.slnx`)
 
-100 % C#/.NET 8, sans Python (retiré le 17/11/2026, voir `contexte/decisions-implementation.md`).
+100 % C#/.NET 10 (passé de .NET 8 le 06/12/2026), sans Python (retiré le 17/11/2026, voir `contexte/decisions-implementation.md`).
 
 | Fichier / dossier | Contenu |
 |---|---|

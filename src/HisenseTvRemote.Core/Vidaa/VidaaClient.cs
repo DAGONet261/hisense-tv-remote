@@ -4,7 +4,6 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using MQTTnet;
 using MQTTnet.Adapter;
-using MQTTnet.Client;
 using MQTTnet.Formatter;
 using HisenseTvRemote.Core.Storage;
 
@@ -44,7 +43,7 @@ public sealed class VidaaClient : IAsyncDisposable
         _tv = tv;
         _store = store;
         _clientCert = clientCert;
-        _mqtt = new MqttFactory().CreateMqttClient();
+        _mqtt = new MqttClientFactory().CreateMqttClient();
         _mqtt.ApplicationMessageReceivedAsync += e =>
         {
             OnMessage(e.ApplicationMessage.Topic, e.ApplicationMessage.ConvertPayloadToString());
@@ -188,12 +187,18 @@ public sealed class VidaaClient : IAsyncDisposable
         {
             using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
             cts.CancelAfter(timeout);
-            await _mqtt.ConnectAsync(options, cts.Token).ConfigureAwait(false);
+            // MQTTnet 5 : un refus de la TV (mauvais identifiants…) est rendu dans le résultat, plus par exception.
+            var result = await _mqtt.ConnectAsync(options, cts.Token).ConfigureAwait(false);
+            if (result.ResultCode != MqttClientConnectResultCode.Success)
+            {
+                Log?.Invoke($"Connection to {_tv.Host}:{_tv.Port} failed with code {(int)result.ResultCode} ({result.ResultCode})");
+                return result.ResultCode;
+            }
         }
         catch (MqttConnectingFailedException ex)
         {
-            Log?.Invoke($"Connection to {_tv.Host}:{_tv.Port} failed with code {(int)ex.ResultCode} ({ex.ResultCode})");
-            return ex.ResultCode;
+            Log?.Invoke($"Connection to {_tv.Host}:{_tv.Port} failed: {ex.Message}");
+            return MqttClientConnectResultCode.UnspecifiedError;
         }
         catch (Exception ex) when (ex is MQTTnet.Exceptions.MqttCommunicationException or OperationCanceledException
                                        or System.Net.Sockets.SocketException or IOException)
