@@ -52,7 +52,9 @@
     <PropertyGroup>
       <_HtrPwdFile>$(ProjectDir)$(IntermediateOutputPath)vidaa_client.p12.pwd</_HtrPwdFile>
     </PropertyGroup>
-    <!-- Mot de passe lu dans .env (seul endroit des secrets) ; copie temporaire dans obj\ pour l'intégration. -->
+    <!-- Mot de passe lu dans .env (seul endroit des secrets) ; copie temporaire dans obj\ pour l'intégration.
+         obj\ peut ne pas encore exister (premier build, dossier nettoyé) : on le crée. -->
+    <MakeDir Directories="$(ProjectDir)$(IntermediateOutputPath)" />
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;$line = Get-Content -LiteralPath '$(HtrRoot).env' | Where-Object { $_ -like 'VIDAA_P12_PASSWORD=*' } | Select-Object -First 1; if ($line) { [IO.File]::WriteAllText('$(_HtrPwdFile)', $line.Substring(19).Trim()) } else { exit 3 }&quot;"
           ContinueOnError="true">
       <Output TaskParameter="ExitCode" PropertyName="_HtrPwdExit" />
