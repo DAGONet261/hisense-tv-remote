@@ -2,6 +2,10 @@
 
 Une section par version, la plus récente en haut. Le titre de section doit être exactement le numéro de version (`## 1.0.0.2`) : son contenu est repris tel quel en tête de la Release GitHub (« Nouveautés »), avant le détail des changements techniques.
 
+## 1.0.0.4
+
+- Correction : fermer la fenêtre « Partager » pendant une lecture pouvait provoquer une erreur (signalée dans le journal des erreurs).
+
 ## 1.0.0.3
 
 - **Envoyer un lien YouTube** (nouveau) : bouton **YouTube** ou **Ctrl + Y**, collez le lien d'une vidéo (youtube.com, youtu.be, Shorts…) : YouTube s'ouvre sur la TV et la lit, comme le bouton « caster » du téléphone. Possibilité d'ajouter des vidéos à la file. Le lien copié dans le presse-papiers est proposé d'office.

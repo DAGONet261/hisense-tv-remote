@@ -74,6 +74,11 @@ l'avancement (par toi, ou par Claude Code dans Visual Studio).
 - [x] **Envoyer un lien YouTube** (18/11) : DIAL + API Lounge (comme « caster ») ;
       protocole vérifié devant la TV (lecture, file, nouvelle lecture dans une
       même session). Voir `contexte/youtube-dial.md`
+- [x] **Renouvellement des jetons vérifié en réel** (06/12) : renouvelés seuls le
+      30/11, valables jusqu'au 30/12/2026
+- [ ] **IP de la TV retrouvée automatiquement** quand elle ne répond plus (elle a
+      encore changé : 192.168.88.3 au 06/12, après .4 et .19) ; en attendant,
+      réserver l'IP sur la box
 - [ ] YouTube : tester l'app elle-même devant la TV (plusieurs envois d'affilée,
       session rouverte après inactivité)
 - [ ] Partage : vérifier AVI/WMV/FLV sur la TV (pas encore de fichier d'essai)
