@@ -4,7 +4,7 @@
 > des marques de Hisense ; elles ne sont utilisées ici que pour désigner les
 > téléviseurs compatibles.
 
-Application Windows (C#/WPF, .NET 8) qui pilote une TV Hisense VIDAA **sur le
+Application Windows (C#/WPF, .NET 10) qui pilote une TV Hisense VIDAA **sur le
 réseau local**, sans cloud ni compte : télécommande complète, applications,
 sources, et **partage de vos photos, vidéos et musiques vers la TV**.
 

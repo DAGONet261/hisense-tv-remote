@@ -122,4 +122,9 @@ Détail des comportements observés : `pyvidaa-comportement-reel.md`.
   Retour arrière et les corrections sans connaître le contenu côté TV.
   Taper hors du champ démarre une **nouvelle** saisie (cas d'une nouvelle
   recherche) ; cliquer dans le champ permet de modifier l'ancienne.
-
+- **Passage à .NET 10** (06/12/2026) : .NET 8 n'est plus supporté depuis le 10/11/2026 ;
+  choix de .NET 10 (LTS, jusqu'en 11/2028) plutôt que .NET 11 (support court). Paquets
+  Microsoft alignés sur 10.0.x ; MQTTnet 4 → 5 (`MQTTnet.Client` fusionné dans `MQTTnet`,
+  `MqttClientFactory`, un refus de connexion est rendu dans `MqttClientConnectResult`, plus
+  par exception) ; certificats chargés par `X509CertificateLoader` (constructeurs obsolètes).
+  Vérifié sur la vraie TV (état, volume, renouvellement du jeton) et le vrai `.p12`.
