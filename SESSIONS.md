@@ -11,4 +11,4 @@ les modifie qu'au moment de fusionner.
 
 | Sujet | Branche | Zone réservée (fichiers / dossiers) | Depuis | Par |
 |---|---|---|---|---|
-| Compilation : certificat intégré après nettoyage de obj | `fix-obj-certificat` | `src/Directory.Build.targets` | 06/12/2026 | Claude |
+| _(aucune session en cours)_ | | | | |
